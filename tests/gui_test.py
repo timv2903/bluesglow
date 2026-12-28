@@ -172,6 +172,10 @@ class Window:
                     return p
         raise Trouble("the picture does not settle")
 
+    def keyboard(self):
+        """the window that gets the keys"""
+        return subprocess.run(["xdotool", "getwindowfocus"], env=self.env, check=True, capture_output=True, text=True).stdout.strip()
+
     def do(self, *command):
         subprocess.run(["xdotool", *(str(c) for c in command)], env=self.env, check=True)
 
@@ -476,12 +480,15 @@ def two_amps():
 def typing():
     """the name arrives although the keyboard belongs to the host, and the host gets it back"""
     with Window() as w:
+        host = w.keyboard()
+        back = lambda: w.wait(lambda: w.keyboard() == host, "the host to get the keyboard back")   # may take a moment on a busy computer
         w.do("key", "a")
         w.click("save", then=lambda p: "name" in p.zones)
         time.sleep(0.5)
         w.do("type", "--delay", 60, "Late Night")
         w.do("key", "Return")
         w.until(lambda p: p.preset == "Late Night", "the saved preset")
+        back()
         time.sleep(0.2)
         w.do("key", "b")
         w.click("save", then=lambda p: "name" in p.zones)
@@ -502,6 +509,7 @@ def typing():
         w.do("key", "Down")
         w.until(lambda p: p.preset == "Late Night", "the next preset found")
         w.do("key", "Escape")
+        back()
         time.sleep(0.3)
         w.do("key", "c")
         # DELETE asks once
@@ -515,8 +523,8 @@ def typing():
         w.click(mine[0])
         w.wait(lambda: len([f for f in os.listdir(w.presets) if f.endswith(".bfpreset")]) == 1, "the preset to be deleted")
         w.close()
-        host = [line.split()[2] for line in w.said().splitlines() if line.startswith("HOST KEY")]
-        expect(host == ["a", "b", "c"], f"keys of the host: {host}")
+        keys = [line.split()[2] for line in w.said().splitlines() if line.startswith("HOST KEY")]
+        expect(keys == ["a", "b", "c"], f"keys of the host: {keys}")
 
 
 @test
