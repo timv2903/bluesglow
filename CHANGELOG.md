@@ -1,16 +1,14 @@
 # Changelog
 
 Parameter IDs never change, so projects and your own presets of all versions can be opened. Where they sound different, it says so
-below. Up to 13.0.0 the plugin was called Bluesface and was developed in another repository.
+below. 13.1.0 is the first version that was published.
 
 ## 13.1.0
 
-**A new name: Bluesface is now Bluesglow.** The sound is the same as in 13.0.0, and so are all parameters. Projects open as before, own presets, favourites and settings are taken over
-([what to know](docs/manual.md#when-you-come-from-bluesface)).
+**The first public release.** The sound is the same as in 13.0.0, and so are all parameters.
 
 - **New lettering** in the window and on the amps
-- **New names** for a pedal and [five presets](docs/manual.md#when-you-come-from-bluesface): *Golden Horse* is now [*Golden Blend*](docs/pedals.md#golden-blend), with a half-filled ring instead of the horseshoe
-- **The installers** remove the plugin under its old name and take over the folders chosen for it on Windows
+- **New names** for a pedal, the [*Golden Blend*](docs/pedals.md#golden-blend), and for five presets. Projects and favourites find them under their old names, too
 - The licence list of the packages is complete, the notices of three authors were missing before
 
 ## 13.0.0

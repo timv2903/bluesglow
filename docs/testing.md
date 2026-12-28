@@ -17,7 +17,7 @@ GitHub runs the same tests with GCC and Clang on Linux, and the platform-indepen
 | [`pedal_order_test`](#order-of-the-pedals) | The pedals in any order: sound, and no click when they are moved |
 | [`robustness_test`](#robustness) | Damaged files, random settings, threads, real-time rules |
 | [`state_test`](#projects-of-older-versions) | Projects of older versions, saving and loading |
-| [`session_test`](#the-window) | What the window knows and does: undo, presets, search, A/B, cabinet file, INTERFACE, LEARN, AUTO, order of the pedals, taking over the files of Bluesface |
+| [`session_test`](#the-window) | What the window knows and does: undo, presets, search, A/B, cabinet file, INTERFACE, LEARN, AUTO, order of the pedals, taking over the files of versions before 13.1.0 |
 | [`installer_test.sh`](#the-windows-installer) | The Windows installer: folders, updates, uninstalling (by hand or by the release script) |
 | [`gui_test.py`](#the-window) | The window itself, with mouse and keyboard: every control, every page, no text on another one |
 | [`sanitize.sh`, `coverage.sh`](#deeper-checks) | Wrong memory access, undefined behaviour, data races, coverage |
@@ -118,7 +118,7 @@ tests/installer_test.sh dist/Bluesglow-<version>-Windows-Setup.exe [installer of
 ```
 
 Installs under Wine into the standard folders and into others, updates, changes the folders (also from an older version, which did not write them down), tries folders that are none, and uninstalls: the plugins have to be
-where they belong, never in two places, and the plugins of others stay. With an installer from when the plugin was called Bluesface (up to 13.0.0) it also checks that nothing of that one is left.
+where they belong, never in two places, and the plugins of others stay. With an installer from before 13.1.0 it also checks that nothing of that version is left.
 The page with the folders is not part of it: look at it by hand when it has changed.
 
 ## Plugin formats

@@ -29,10 +29,6 @@ INSTALL (RECOMMENDED)
 
 To update, close your DAW and run the new installer. Your own presets stay.
 
-Up to version 13.0.0 the plugin was called Bluesface. The installer removes that
-version. Your projects open as before, and your own presets are copied from
-%APPDATA%\Bluesface when the window opens for the first time.
-
 Uninstall: Windows settings -> Apps -> "Bluesglow" -> Uninstall.
 
 

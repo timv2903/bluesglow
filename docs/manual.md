@@ -10,7 +10,6 @@
 - [Mouse](#mouse)
 - [Undo and redo](#undo-and-redo)
 - [Presets](#presets)
-- [When you come from Bluesface](#when-you-come-from-bluesface)
 - [Your own presets](#your-own-presets)
 - [Tuner](#tuner)
 - [Cabinet and microphones](#cabinet-and-microphones)
@@ -181,16 +180,6 @@ Things to try:
 | Turn **PRESENCE** | Less of the highs comes back in the feedback |
 
 With some hosts that run the window in a process of its own the page stays without values, and says so.
-
-## When you come from Bluesface
-
-Up to 13.0.0 this plugin was called Bluesface. Only the name has changed, the sound is the same:
-
-- **Projects** open as before. For the DAW it is the same plugin, in all formats
-- **Your own presets, favourites and settings** are copied when the window opens for the first time. The old folder (`Bluesface`, next to the [new one](#your-own-presets)) stays as it was. You can delete it
-- **The installers** remove the old plugin. If you installed it by hand, delete `bluesface.clap`, `bluesface.lv2` and `bluesface.vst3` yourself, or the DAW finds it twice
-- **New names**: the pedal *Golden Horse* is now the *Golden Blend*, and the presets *Bluesface Default*, *Brown Sugar Breakup*, *Horse Push*, *Modern Blues - Gravity Groove* and *Blues Rock - Gold Horse Lead* are called
-  *Bluesglow Default*, *Warm Brit Breakup*, *Golden Push*, *Modern Blues - Half-Time Groove* and *Blues Rock - Pushed Gold Lead*. Projects and favourites find them under their old names, too
 
 ## Projects from 12.x and older
 

@@ -31,10 +31,6 @@ To update, close your DAW, unpack the new version and run ./install.sh again.
 A DAW that is running may go on using the old version until it is restarted,
 even after a re-scan. The old version is replaced, your own presets stay.
 
-Up to version 13.0.0 the plugin was called Bluesface. The installer removes that
-version. Your projects open as before, and your own presets are copied from
-~/.config/Bluesface when the window opens for the first time.
-
 
 REQUIREMENTS
 ------------
