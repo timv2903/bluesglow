@@ -149,6 +149,11 @@ Something does not work, or an amp or a pedal does not behave like the real one?
 
 Bluesglow does not connect to the internet, needs no account and collects nothing. It only writes [your own presets](docs/manual.md#your-own-presets) and a few settings to your computer.
 
+## Made with AI
+
+Bluesglow was developed with the help of AI. The idea, the decisions and the playing tests with a real guitar come from [timv2903](https://github.com/timv2903). The code, the pictures and the documentation were made with
+Claude by Anthropic. How the result was checked is open to everyone: [the tests](docs/testing.md), [the comparison with real devices](docs/real-devices.md) and [what is documented and what is assumed](docs/audit-originals.md).
+
 ## Licence and trademarks
 
 Bluesglow is free and open source under the [ISC licence](LICENSE): you may use, change and pass it on, also commercially, as long as
