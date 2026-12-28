@@ -1,0 +1,40 @@
+* "Round Fuzz": FUZZ 8, BIAS 5, a single coil guitar with 3 m of cable in front of it (dsp/FuzzPedal.hpp)
+.param amp=0.1
+Vin s 0 DC 0 SIN(0 {amp} 500)
+Vb bat 0 DC 9
+Rp s l1 6k
+Lp l1 e 2.4
+Cp s e 100p
+Rv1 e w 1
+Rv2 w s 200k
+Cc w s 300p
+C1 w b 2.2u
+R1 bat c1 33k
+Rt bat x 330
+R2 x c2 12.5k
+R3 b e2 100k
+Rf1 e2 f 200
+Rf2 f 0 800
+C2 f y 20u
+R4 y 0 1
+C3 x o 10n
+Ro o 0 500k
+Q1 c1 b 0 Q80
+Q2 c2 c1 e2 Q120
+Cbc1 b c1 100p
+Cbc2 c1 c2 100p
+Cbe b 0 1n
+.model Q80 NPN(IS=5e-6 BF=80 BR=10)
+.model Q120 NPN(IS=5e-6 BF=120 BR=10)
+.options method=trap reltol=1e-6 abstol=1e-12 vntol=1e-9 temp=26.83 tnom=26.83
+.control
+alterparam amp=0.01
+reset
+tran 1u 40m 36m 0.2u
+wrdata out_pedal_fuzz_001.txt V(o) V(c2)
+alterparam amp=0.2
+reset
+tran 1u 40m 36m 0.2u
+wrdata out_pedal_fuzz_02.txt V(o) V(c2)
+.endc
+.end

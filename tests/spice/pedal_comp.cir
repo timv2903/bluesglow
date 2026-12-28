@@ -1,0 +1,69 @@
+* "Studio Comp": SUSTAIN 5, LEVEL and BLEND 10 (dsp/OptoCompressor.hpp). Settled, some 12 dB down
+Vcc va 0 8.6
+Vin in 0 DC 0 SIN(0 0.1 500)
+Rpd in 0 1Meg
+C2 in b1 100n
+R1 b1 vb 475k
+R2 b1 bb 100
+Q1 va bb e1 QN
+Q2 e1 bs es QN
+R3 va bs 22.1k
+D2 bs d23 D914
+D3 d23 0 D914
+R4 es 0 475
+Vb vb 0 4.3
+C3 e1 c3 330n
+R5 c3 d 100k
+Gldr d 0 value={V(d)*(1e-7+1e-6*30*pow(max(V(n),1e-6),1.62)/(1+max(V(n),0)/4.5))}
+C4 d c4 100n
+R6 c4 p 1k
+R7 p vb 475k
+* op-amp: gain with rails
+* one pole (9 MHz), rails
+Bg 0 g I=1e-3*(V(p)-V(m))
+Cg g 0 17.7p
+Rg g 0 1e8
+Bop o1 0 V=4.3+3.3*tanh(V(g)/3.3)
+Bl g 0 I=1e-2*(max(V(g)-12,0)+min(V(g)+12,0))
+Rop o1 o 1
+Rf o m 56.8k
+C5 o m 100p
+R9 m m1 3.32k
+C6 m1 0 1u
+C18 o o3 100n
+Ro o3 0 110k
+* detector
+C17 o a1 3.3n
+R20 a1 vb 475k
+Ba a2 0 V=min(max(V(a1),0.05),7.1)
+C19 a2 q5 10n
+R23 q5 0 221k
+D6 0 q5 D914
+Q5 k q5 0 QS
+R25 o r25 100k
+C21 r25 im 15n
+R27 im b2 100k
+Bb b3 0 V=3.575+3.525*tanh((0.725-2e4*(V(im)-4.3))/3.525)
+Rbb b3 b2 1
+C22 b2 q6 10n
+R28 q6 0 221k
+D7 0 q6 D914
+Q6 k q6 0 QS
+C20 k 0 2.2u
+R24 k kl 3.32k
+Dl va kl DLED
+* light cell: carriers n (in mA of the LED that would hold them), dn/dt = 80 (I^2 - n^2)
+Cn n 0 1
+Bn 0 n I=80*(pow(max((V(kl)-V(k))/3.32,0),2)-V(n)*V(n))
+Rn n 0 1e9
+.model QN NPN(IS=5.9e-15 BF=600 VAF=62 CJC=4p CJE=8p)
+.model QS NPN(IS=2.6e-14 BF=200 VAF=90 CJC=11p CJE=24p BR=4)
+.model D914 D(IS=2.52e-9 N=1.752 RS=0.6 CJO=4p)
+.model DLED D(IS=3.3e-17 N=1.8 RS=3)
+.options method=gear reltol=1e-4 abstol=1e-12 vntol=1e-8 temp=26.83 tnom=26.83
+.ic V(n)=0.0
+.control
+tran 2u 300m 296m 1u
+wrdata out_pedal_comp.txt V(o3)
+.endc
+.end

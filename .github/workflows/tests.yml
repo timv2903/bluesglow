@@ -1,0 +1,98 @@
+name: Tests
+
+# started by hand before a release (Actions > Tests > Run workflow)
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux:
+    name: Linux (${{ matrix.compiler }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { compiler: gcc, cc: gcc, cxx: g++ }
+          - { compiler: clang, cc: clang, cxx: clang++ }
+    env:
+      CC: ${{ matrix.cc }}
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { submodules: recursive }
+      - name: Install packages
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -q -y libgl-dev libx11-dev libxext-dev libxrandr-dev libxcursor-dev libdbus-1-dev \
+                                     liblilv-dev lv2-dev xvfb xdotool
+      - name: Build
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build -j "$(nproc)"
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
+
+  sanitizers:
+    name: Address and undefined behaviour sanitizer
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { submodules: recursive }
+      - run: sh tests/sanitize.sh address quick
+
+  windows:
+    name: Windows build (MinGW)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { submodules: recursive }
+      - name: Install packages
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -q -y g++-mingw-w64-x86-64-posix
+      - name: Build
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=cmake/mingw-w64-x86_64.cmake
+          cmake --build build -j "$(nproc)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-tests
+          retention-days: 1
+          path: |
+            build/fingerprint_test.exe
+            build/robustness_test.exe
+            build/circuit_test.exe
+            build/session_test.exe
+            build/pedal_order_test.exe
+            tests/fingerprint.txt
+
+  windows-run:
+    name: Windows tests
+    needs: windows
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: cmd   # shows the exit code of a crash, PowerShell does not
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: windows-tests }
+      - run: build\fingerprint_test.exe tests/fingerprint.txt
+      - run: build\robustness_test.exe files
+      - run: build\robustness_test.exe settings
+      - run: build\robustness_test.exe threads
+      - run: build\circuit_test.exe
+      - run: build\session_test.exe
+      - run: build\pedal_order_test.exe sound
+      - run: build\pedal_order_test.exe any
+      - run: build\pedal_order_test.exe moving

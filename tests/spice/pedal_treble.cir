@@ -1,0 +1,35 @@
+* "London Treble": BOOST 10, RANGE Treble, a single coil guitar with 3 m of cable in front of it (dsp/BoosterPedals.hpp)
+* PNP germanium transistor, all voltages turned round. OC44 after Holmes, Holters and van Walstijn (DAFx 2017)
+.param amp=0.1 freq=1000 rsrc=1
+Vin s 0 DC 0 SIN(0 {amp} {freq})
+Vb bat 0 DC 9
+Rp s l1 6k
+Lp l1 e 2.4
+Cp s e 100p
+Rv1 e w 1
+Rv2 w s 200k
+Cc w s 300p
+C1 w b 4.7n
+R1 bat b 470k
+R2 b 0 68k
+Rv bat c 10k
+R3 m 0 3.9k
+C3 m 0 47u
+C2 c o 10n
+Ro o 0 1meg
+Q1 c b m OC44
+.model OC44 NPN(IS=1.423e-6 BF=307 BR=20.27 NF=1.022 NR=1.025 VAF=8.167 VAR=14.84 IKF=43.82e-3 IKR=611.7e-3 ISE=30.54e-9 ISC=213.5e-9 NE=1.316 NC=1.258 RB=32.83 RE=0.969 CJE=410p CJC=10p MJE=0 MJC=0)
+.options method=trap reltol=1e-6 abstol=1e-12 vntol=1e-9 temp=26.83 tnom=26.83
+.control
+op
+print v(b) v(c) v(m) @q1[ib] @q1[ic]
+alterparam amp=0.01
+reset
+tran 1u 40m 36m 0.2u
+wrdata out_pedal_treble_001.txt V(o) V(c)
+alterparam amp=0.2
+reset
+tran 1u 40m 36m 0.2u
+wrdata out_pedal_treble_02.txt V(o) V(c)
+.endc
+.end

@@ -1,0 +1,79 @@
+* Gold ODS after number 124, not cut anywhere: input stage, tone stack, volume, second stage, trimmer, OD1, Level, OD2, Ratio
+* knobs: treble 5 (linear), middle and bass 5 (15 %), volume 20 %, Level 15 %, Ratio 50 %
+* the 12AX7 of the plugin (dsp/circuit/Tubes.hpp). fade: the grid current goes to exactly nothing over its last nanoamperes
+.param mu=100.66 ex=1.52898 kg1=1992.8 kp=883.454 kvb=200 gk=4.5e-4 vct=0.6287 gv=0.2 gs=0.16 amp=1
+.func soft(z) {ln(1+exp(min(z,500)))}
+.func edge(t) {t*t*(3-2*t)}
+.func fade(z) {edge(min(max(0.5*(z+6.2),0),1))}
+Vbp bp 0 DC 290
+Vin in 0 DC 0 SIN(0 {amp} 1000)
+Rin in g1 33k
+C1 g1 p1 1.7p
+Rk1 k1 0 1.5k
+Ck1 k1 0 10u
+Ra1 bp p1 100k
+* tone stack: 2n and 300p in series
+Ct p1 a 261p
+Rtt a w 125k
+Rtb w d 125k
+Rs p1 x 150k
+Cb x d 100n
+Rb d f 75k
+Cbb d f 1n
+Rf f 0 10k
+Cm x m 10n
+Rm m 0 37.5k
+Rvt w v 800k
+Rvb v 0 200k
+Cbr w v 300p
+Rg2 v g2 220k
+Cg2 v g2 500p
+C2 g2 p2 1.7p
+Rk2 k2 0 1.5k
+Ck2 k2 0 10u
+Ra2 bp p2 100k
+Rfa p2 fa 20Meg
+Cfa fa fb 50n
+Rfb fb g2 20Meg
+Cc2 p2 o2 50n
+* the relay is on: the overdrive channel is the only load
+Rod o2 t 465.5k
+Rtr t 0 100k
+Rg3 t g3 68k
+C3 g3 p3 1.7p
+Rk3 k3 0 1.5k
+Ck3 k3 0 4.7u
+Cs3 p3 k3 270p
+Ra3 bp p3 100k
+Cc3 p3 o3 10n
+Rl1 o3 l 312.5k
+Rl2 l 0 37.5k
+Rg4 l g4 180k
+C4 g4 p4 1.7p
+Rk4 k4 0 1.5k
+Ck4 k4 0 4.7u
+Cs4 p4 k4 270p
+Ra4 bp p4 100k
+Cc4 p4 o4 5n
+Rr1 o4 r 200k
+Rr2 r 0 50k
+Bp1 p1 k1 I = 2*pwr(max(V(p1,k1)/kp*soft(kp*(1/mu+(V(g1,k1)+vct)/sqrt(kvb+V(p1,k1)*V(p1,k1)))),1e-12),ex)/kg1
+Bg1 g1 k1 I = gk*pwr(gs*soft((V(g1,k1)+gv)/gs)*fade((V(g1,k1)+gv)/gs),1.5)
+Bp2 p2 k2 I = 2*pwr(max(V(p2,k2)/kp*soft(kp*(1/mu+(V(g2,k2)+vct)/sqrt(kvb+V(p2,k2)*V(p2,k2)))),1e-12),ex)/kg1
+Bg2 g2 k2 I = gk*pwr(gs*soft((V(g2,k2)+gv)/gs)*fade((V(g2,k2)+gv)/gs),1.5)
+Bp3 p3 k3 I = 2*pwr(max(V(p3,k3)/kp*soft(kp*(1/mu+(V(g3,k3)+vct)/sqrt(kvb+V(p3,k3)*V(p3,k3)))),1e-12),ex)/kg1
+Bg3 g3 k3 I = gk*pwr(gs*soft((V(g3,k3)+gv)/gs)*fade((V(g3,k3)+gv)/gs),1.5)
+Bp4 p4 k4 I = 2*pwr(max(V(p4,k4)/kp*soft(kp*(1/mu+(V(g4,k4)+vct)/sqrt(kvb+V(p4,k4)*V(p4,k4)))),1e-12),ex)/kg1
+Bg4 g4 k4 I = gk*pwr(gs*soft((V(g4,k4)+gv)/gs)*fade((V(g4,k4)+gv)/gs),1.5)
+.options method=trap reltol=1e-5 abstol=1e-12 vntol=1e-8
+.control
+alterparam amp=0.01
+reset
+tran 1u 60m 50m 0.5u
+wrdata out_gold_001.txt V(r)
+alterparam amp=0.2
+reset
+tran 1u 60m 50m 0.5u
+wrdata out_gold_02.txt V(r)
+.endc
+.end

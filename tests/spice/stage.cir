@@ -1,0 +1,35 @@
+* 12AX7 common cathode stage
+* the 12AX7 of the plugin (dsp/circuit/Tubes.hpp). fade: the grid current goes to exactly nothing over its last nanoamperes
+.param mu=100.66 ex=1.52898 kg1=1992.8 kp=883.454 kvb=200 gk=4.5e-4 vct=0.6287 gv=0.2 gs=0.16 amp=1
+.func soft(z) {ln(1+exp(min(z,500)))}
+.func edge(t) {t*t*(3-2*t)}
+.func fade(z) {edge(min(max(0.5*(z+6.2),0),1))}
+Vbp bp 0 DC 250
+Vin in 0 DC 0 SIN(0 {amp} 1000)
+Rtip in 0 1Meg
+Rs in g 34k
+Cgk g k 1.6p
+Cgp g p 1.7p
+Rk k 0 1.5k
+Ck k 0 25u
+Ra bp p 100k
+Cc p o 22n
+Rl o 0 1Meg
+Bp p k I = 2*pwr(max(V(p,k)/kp*soft(kp*(1/mu+(V(g,k)+vct)/sqrt(kvb+V(p,k)*V(p,k)))),1e-12),ex)/kg1
+Bg g k I = gk*pwr(gs*soft((V(g,k)+gv)/gs)*fade((V(g,k)+gv)/gs),1.5)
+.options method=trap reltol=1e-6 abstol=1e-12 vntol=1e-9
+.control
+alterparam amp=0.1
+reset
+tran 1u 30m 20m 0.2u
+wrdata out_stage_01.txt V(o) V(p) V(k)
+alterparam amp=1
+reset
+tran 1u 30m 20m 0.2u
+wrdata out_stage_1.txt V(o) V(p) V(k)
+alterparam amp=4
+reset
+tran 1u 30m 20m 0.2u
+wrdata out_stage_4.txt V(o) V(p) V(k)
+.endc
+.end

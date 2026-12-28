@@ -1,0 +1,69 @@
+* "Radio Boost": INPUT and OUTPUT 10, a single coil guitar with 3 m of cable (dsp/BoosterPedals.hpp). Settled:
+* LIMIT 5 at 0.2 V, where the power amplifier clips, and LIMIT 10 at 0.1 V, where it does not
+.param amp=0.2 lim=0.5
+Vin s 0 DC 0 SIN(0 {amp} 500)
+Vcc va 0 8.6
+Vb vb 0 4.3
+Rp s l1 6k
+Lp l1 e 2.4
+Cp s e 100p
+Rv1 e w 1
+Rv2 w s 200k
+Cc w s 300p
+R1 w t 2k
+Rin t a 1
+Rin2 a 0 100k
+C2 a p 1u
+R2 p vb 1meg
+* op-amp: gain with rails
+Bg 0 g I=1e-3*(V(p)-V(m))
+Cg g 0 17.7p
+Rg g 0 1e8
+Bop o1 0 V=4.3+3.3*tanh(V(g)/3.3)
+Bl g 0 I=1e-2*(max(V(g)-12,0)+min(V(g)+12,0))
+Rop o1 o 1
+R3 m m1 2k
+C3 m1 0 10u
+R4 o m 15k
+C4 o m 120p
+Gldr o m value={V(o,m)*(1e-7+1e-6*30*pow(max(V(n),1e-6),1.62)/(1+max(V(n),0)/4.5))}
+* second op-amp, LIMIT: 100k audio taper, 15 % in the middle
+.param glim={10*(exp(3.5*lim)-1)/(exp(3.5)-1)}
+Bb b 0 V=4.3+min(max(-{glim}*(V(o)-4.3),-3.3),3.3)
+R5 o x 1k
+D2 k x BAT42
+D3 k b BAT42
+D4 b j BAT42
+D5 x j BAT42
+Dl j jk DLED
+Vm jk k 0
+* light cell: carriers n (in mA of the LED that would hold them), dn/dt = 80 (I^2 - n^2)
+Cn n 0 1
+Bn 0 n I=80*(pow(1e3*I(Vm),2)-V(n)*V(n))
+Rn n 0 1e9
+* output
+C6 o c6 1u
+R8 c6 c7 2k
+C7 c7 0 1n
+R9 c7 r10 8.2k
+R10 r10 0 2k
+C8 r10 q 100n
+Rq q 0 50k
+Bp pa 0 V=min(max(20*V(q),-3.75),3.75)
+C11 pa r12 10u
+R12 r12 out 10
+Rvol out 0 1k
+.model BAT42 D(IS=8.8e-8 N=1 RS=10)
+.model DLED D(IS=3.3e-17 N=1.8 RS=3)
+.options method=gear reltol=1e-4 abstol=1e-12 vntol=1e-8 temp=26.83 tnom=26.83
+.ic V(n)=0.0
+.control
+tran 2u 300m 296m 1u
+wrdata out_pedal_radio_02.txt V(out) V(n)
+alterparam amp=0.1
+alterparam lim=1
+reset
+tran 2u 300m 296m 1u
+wrdata out_pedal_radio_01.txt V(out) V(n)
+.endc
+.end

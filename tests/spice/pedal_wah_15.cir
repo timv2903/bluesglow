@@ -1,0 +1,32 @@
+* "Blues Wah": PEDAL 6, RESO 5, 1.5 V (dsp/WahPedal.hpp)
+Vcc vcc 0 9
+Vin e 0 DC 0 SIN(0 1.5 1000)
+Rp e jack 1k
+Ci jack i1 10n
+R1 i1 s 68k
+R2 s b 1.5k
+L1 b x 0.5
+Rl1 b x 33k
+R3 x 0 82k
+C3 x 0 4.7u
+Rfb c x 470k
+Rc vcc c 22k
+Q1 c b em qn
+Re em 0 390
+C5 c pt 0.22u
+Rpa pt w 87492.94
+Rpb w 0 12507.06
+C6 w b2 0.22u
+Rb2 b2 c 470k
+Q2 vcc b2 e2 qn
+Re2 e2 0 10k
+C7 e2 s 10n
+Cout c o 0.22u
+Ro o 0 500k
+.model qn npn(is=1e-14 bf=350 vaf=100 cjc=4p cje=8p)
+.options method=trap reltol=1e-5 abstol=1e-12 vntol=1e-8 temp=26.83 tnom=26.83
+.control
+tran 2u 1000m 996m 0.5u
+wrdata out_pedal_wah_15.txt V(o)
+.endc
+.end

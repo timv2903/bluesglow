@@ -1,0 +1,39 @@
+* "Pure Boost": BOOST 10, with and without FAT (dsp/PureBoost.hpp)
+.param amp=0.1 rfat=10meg
+Vin in 0 DC 0 SIN(0 {amp} 500)
+Vb bat 0 DC 17.2
+C1 in g1 220n
+R1 g1 0 1meg
+R2 bat d1 4.7k
+R3 s1 0 680
+Rf1 s1 k1 {rfat}
+C2 k1 0 10u
+C3 d1 g2 220n
+R4 g2 0 1meg
+R5 bat d2 4.7k
+R6 s2 0 680
+C4 d2 o 220n
+C5 o 0 1n
+Rf2 o f {rfat}
+C6 f 0 15n
+Rv o 0 250k
+J1 d1 g1 s1 JF
+J2 d2 g2 s2 JF
+Cgs g2 s2 3p
+Cgd d2 g2 6p
+.model JF NJF(VTO=-3 BETA=0.666m LAMBDA=3.2m IS=1e-14)
+.options method=trap reltol=1e-6 abstol=1e-12 vntol=1e-9 temp=26.83 tnom=26.83
+.control
+op
+print v(d1) v(s1) v(d2)
+alterparam amp=0.1
+reset
+tran 1u 40m 36m 0.2u
+wrdata out_pedal_boost_01.txt V(o)
+alterparam amp=0.4
+alterparam rfat=1
+reset
+tran 1u 300m 296m 0.2u
+wrdata out_pedal_boost_fat.txt V(o)
+.endc
+.end

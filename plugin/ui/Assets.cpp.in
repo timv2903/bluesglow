@@ -1,0 +1,40 @@
+// Written by CMake (cmake/assets.cmake): the files themselves are read by the assembler, which is quicker
+// than C++ arrays by far
+#include "Assets.hpp"
+
+#if defined(__APPLE__)
+# define BF_SYMBOL(n) "_" #n
+# define BF_SECTION ".const_data\n"
+# define BF_PRIVATE ".private_extern "
+#elif defined(_WIN32)
+# define BF_SYMBOL(n) #n
+# define BF_SECTION ".section .rdata,\"dr\"\n"
+# define BF_PRIVATE ".globl "
+#else
+# define BF_SYMBOL(n) #n
+# define BF_SECTION ".section .rodata\n"
+# define BF_PRIVATE ".hidden "
+#endif
+#define BF_ASSET(sym, file)                                                                             \
+    __asm__(BF_SECTION ".balign 16\n.globl " BF_SYMBOL(sym) "\n" BF_PRIVATE BF_SYMBOL(sym) "\n"          \
+            BF_SYMBOL(sym) ":\n.incbin \"" file "\"\n.globl " BF_SYMBOL(sym##_end) "\n"                  \
+            BF_PRIVATE BF_SYMBOL(sym##_end) "\n" BF_SYMBOL(sym##_end) ":\n.byte 0\n.text\n");            \
+    extern "C" {                                                                                        \
+    extern const unsigned char sym[];                                                                   \
+    extern const unsigned char sym##_end[];                                                             \
+    }
+
+@BF_ASSETS@
+namespace bf::ui {
+
+static const Asset kAssets[] = {
+@BF_TABLE@};
+
+const Asset* findAsset(std::string_view name) noexcept
+{
+    for (const Asset& a : kAssets)
+        if (name == a.name) return &a;
+    return nullptr;
+}
+
+} // namespace bf::ui

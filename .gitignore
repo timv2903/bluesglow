@@ -1,0 +1,22 @@
+# build output and release packages (packages are published under "Releases")
+build/
+build-*/
+dist/
+*.o
+*.obj
+*.exe
+
+# system and editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# Python
+__pycache__/
+*.py[cod]
+
+# files of running tests
+bluesglow_test_*

@@ -1,0 +1,81 @@
+* "Liquid Vibe", chorus, 1 V: the light of circuit_test.cpp stands still (dsp/VibePedal.hpp)
+Vcc va 0 15
+Vin s 0 DC 0 SIN(0 1.0 500)
+R1 s in 22k
+R2 in 0 47000.0
+C1 in b1 1u
+R4 b1 e2 1.2Meg
+C2 e2 0 1u
+R6 va c3s 100k
+C3 c3s 0 10u
+R5 c3s c1 1.2Meg
+Q1 c1 b1 j1 QN
+Q2 c2 c1 e2 QN
+R7 va c2 47k
+R8 e2 0 6.8k
+C4 c2 0 330p
+Q3 c3 c2 e3 QN
+R9 va c3 4.7k
+R10 e3 j1 3.3k
+R11 j1 0 1.2k
+Cp0 c3 b4 15n
+R60 b4 l0 4.7k
+Rl0 l0 d0 13494.5
+Cd0 d0 e3 1u
+Rb0 b4 m0 100k
+Rt0 va m0 100k
+Ru0 m0 0 47k
+Cb0 m0 e4 1u
+Qa0 va b4 x0 QN
+Qb0 c4 x0 e4 QN
+Rc0 va c4 4.7k
+Re0 e4 0 4.7k
+Cp1 c4 b5 220n
+R61 b5 l1 4.7k
+Rl1 l1 d1 7562.48
+Cd1 d1 e4 1u
+Rb1 b5 m1 100k
+Rt1 va m1 100k
+Ru1 m1 0 47k
+Cb1 m1 e5 1u
+Qa1 va b5 x1 QN
+Qb1 c5 x1 e5 QN
+Rc1 va c5 4.7k
+Re1 e5 0 4.7k
+Cp2 c5 b6 470p
+R62 b6 l2 4.7k
+Rl2 l2 d2 8777.71
+Cd2 d2 e5 1u
+Rb2 b6 m2 100k
+Rt2 va m2 100k
+Ru2 m2 0 47k
+Cb2 m2 e6 1u
+Qa2 va b6 x2 QN
+Qb2 c6 x2 e6 QN
+Rc2 va c6 4.7k
+Re2 e6 0 4.7k
+Cp3 c6 b7 4.7n
+R63 b7 l3 4.7k
+Rl3 l3 d3 7159.23
+Cd3 d3 e6 1u
+Rb3 b7 m3 100k
+Rt3 va m3 68k
+Ru3 m3 0 47k
+Cb3 m3 e7 1u
+Qa3 va b7 e7 QN
+Re3 e7 0 22k
+
+C18 e7 w 1u
+C5 e3 dd 1u
+R12 dd mx 100k
+R13 mx w 100k
+R14 w vb 47k
+R15 vb 0 220k
+Rv mx 0 100k
+.model QN NPN(IS=5.9e-15 BF=600 VAF=62 CJC=4p CJE=8p RB=50)
+.options method=trap reltol=1e-5 abstol=1e-12 vntol=1e-8 temp=26.83 tnom=26.83
+.control
+tran 2u 400m 396m 0.5u
+wrdata out_pedal_vibe_1.txt V(mx)
+.endc
+.end

@@ -1,0 +1,27 @@
+name: Something does not work
+description: A crash, an error, a crackle, something in the window
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens?
+      description: What did you do, what did you expect, what happened instead? A screenshot helps.
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: Version of Bluesglow and plugin format
+      placeholder: 13.0.0, CLAP
+    validations: { required: true }
+  - type: input
+    id: system
+    attributes:
+      label: System and DAW
+      placeholder: Windows 11, Reaper 7
+    validations: { required: true }
+  - type: textarea
+    id: sound
+    attributes:
+      label: If it is about the sound
+      description: Preset or amp, sample rate, buffer size, value of INTERFACE. You can paste the text of your own preset here (a .bfpreset file is plain text).

@@ -1,0 +1,43 @@
+* "Bucket Echo": its three filters with real transistors (dsp/BucketEcho.hpp). Prints the response in decibels; the
+* numbers stand in tests/offline_test.cpp, because this is no wave to compare
+Vcc vcc 0 8.7
+Vin in 0 DC 4.4 AC 1
+R10 in a1 10k
+C12 a1 0 6.8n
+R11 a1 a2 10k
+C13 a2 e1 100n
+R12 a2 a3 10k
+C14 a3 0 330p
+Q2 vcc a3 e1 QA
+R13 e1 0 10k
+C15 e1 bi 1u
+R14 bi 0 100k
+* chip: gain 1, output resistance of the followers and the cancel pot
+Eb bo 0 bi 0 1
+Vo bo2 bo 4.4
+Rb bo2 b0 {rs}
+R20 b0 b1 10k
+C19 b1 0 2.2n
+R21 b1 b2 10k
+C20 b2 e2 33n
+R22 b2 b3 10k
+C21 b3 0 1n
+Q3 vcc b3 e2 QA
+R23 e2 0 10k
+R24 e2 c1 10k
+C22 c1 e3 39n
+R25 c1 c2 10k
+C23 c2 0 330p
+Q4 vcc c2 e3 QA
+R26 e3 0 10k
+C24 e3 o 1u
+Ro o 0 6.67k
+.param rs=5k
+.model QA NPN(IS=33.6f BF=1000 VAF=80 NE=1.5 ISE=10f CJC=2.5p CJE=5p RB=50)
+.control
+foreach f 100 200 500 1000 1500 2000 3000 4000 5000
+ac lin 1 $f $f
+print db(v(o))
+end
+.endc
+.end

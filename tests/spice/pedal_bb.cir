@@ -1,0 +1,34 @@
+* "Green Screamer", BB voice: DRIVE 5, TONE 5 (dsp/DrivePedals.hpp), op-amps ideal and without a supply limit
+Vin in 0 DC 0 SIN(0 0.2 1000)
+Ri in a 1
+Ci a p 10n
+Rb p 0 1Meg
+E1 o1 0 p m 1e6
+R1 m x 27k
+R2 m z 33k
+C1 z x 10n
+C2 x 0 10n
+Rd1 o1 m 50k
+C3 o1 m 10p
+Rd2 o1 e 59.4k
+C4 e n 0.11u
+E2 o2 0 0 n 1e6
+R3 o2 n 220k
+D1 o2 d1 DSI
+D2 d1 d DSI
+D3 d d2 DSI
+D4 d2 o2 DSI
+R4 d n 6.8k
+Rt1 o2 w 13.5k
+Rt2 w b 12.5k
+Ct b 0 10n
+Rt3 w o 6.8k
+Co o 0 10n
+Ro o 0 100k
+.model DSI D(IS=2.52e-9 N=1.752)
+.options method=trap reltol=1e-6 abstol=1e-12 vntol=1e-9 temp=26.83 tnom=26.83
+.control
+tran 1u 20m 16m 0.2u
+wrdata out_pedal_bb.txt V(o)
+.endc
+.end

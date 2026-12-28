@@ -1,0 +1,57 @@
+* "Golden Blend": GAIN 6, TREBLE 5 (dsp/DrivePedals.hpp), op-amps ideal and without a supply limit
+Vin in 0 DC 0 SIN(0 0.1 500)
+Ri in i1 10k
+C1 i1 i2 0.1u
+R1 i2 0 1Meg
+Eb b 0 i2 0 1
+C3 b a 0.1u
+R6 a p 10k
+C5 a p 68n
+Rg1a p 0 60k
+Rg1b f 0 42k
+R11 f m 15k
+C7 f m 82n
+R12 m o1 422k
+C8 m o1 390p
+E1 o1 0 p m 1e6
+R7 a l 1.5k
+C16 l 0 1u
+R19 l s 15k
+R5 b q 5.1k
+C4 b q 68n
+R8 q 0 1.5k
+C6 q q1 390n
+R9 q1 0 1k
+Rg2a q w 60k
+Rg2b w 0 40k
+R17 w s 27k
+C12 w w1 27n
+R18 w1 s 12k
+R15 w w2 22k
+C11 w2 r 2.2n
+C9 o1 d1 1u
+R13 d1 d 1k
+Rs d d2 7
+D1 d2 0 DGE
+D2 0 d2 DGE
+C10 d r 1u
+R16 r s 47k
+E2 o2 0 0 s 1e6
+R20 s o2 392k
+C13 s o2 820p
+R22 o2 t 100k
+R24 t o3 100k
+E3 o3 0 0 t 1e6
+Rt1 o2 tw 6.8k
+Rt2 tw o3 9.7k
+C14 tw t 3.9n
+C15 o3 o4 4.7u
+R25 o4 o 560
+Ro o 0 10k
+.model DGE D(IS=2.6e-6 N=1.6)
+.options method=trap reltol=1e-6 abstol=1e-12 vntol=1e-9 temp=26.83 tnom=26.83
+.control
+tran 1u 20m 16m 0.2u
+wrdata out_pedal_horse.txt V(o)
+.endc
+.end

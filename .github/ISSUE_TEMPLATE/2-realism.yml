@@ -1,0 +1,16 @@
+name: Not like the real one
+description: An amp, a pedal or a knob does not behave like the original
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: Which amp or pedal, and what is different?
+      description: With the positions of the knobs, if you can.
+    validations: { required: true }
+  - type: textarea
+    id: source
+    attributes:
+      label: How do you know?
+      description: You own one, a measurement, a schematic, a data sheet. Please link to schematics, recordings and captures instead of attaching them, unless they are your own work.
+    validations: { required: true }
