@@ -414,6 +414,11 @@ static_assert(sizeof(kParamInfo) / sizeof(kParamInfo[0]) == kNumParams, "paramet
 #undef BF_PLACE
 #undef BF_METER
 
+// Test build of 13.2: three cabinets as in 13.1, to compare. It uses a parameter that has had no meaning
+// since 6.0; presets and A/B leave it alone
+constexpr int kCabinets131 = kLegacyDoublerMix;
+inline bool cabinetsOf131(float value) noexcept { return value < 0.5f; }
+
 // no longer used, only kept so that parameter IDs of older projects stay valid
 inline bool isLegacyParam(int id) noexcept
 {

@@ -179,6 +179,13 @@ void drawCabinetPage(Ui& ui)
     choices(ui, kRoomSize, 366, 474, 140, 28, { { "S", 0 }, { "M", 1 }, { "L", 2 } }, 14.5f);
     g.pop();
 
+    // test build of 13.2: the three cabinets it changes, as in 13.1 or new
+    if (const int now = s.choice(kCabinet); !s.irActive() && (now == 2 || now == 4 || now == 6)) {
+        g.text(436, 520, "CABINET", style(14.5f, theme::kPaper));
+        choices(ui, "compare.cabinet", 366, 532, 140, 28, { { "13.1", 0 }, { "NEW", 9 } }, cabinetsOf131(s.value(kCabinets131)) ? 0 : 9,
+                [&s](int v) { s.set(kCabinets131, static_cast<float>(v)); }, 14.5f);
+    }
+
     section(ui);
     channel(ui, 0, 532);
     channel(ui, 1, 862);

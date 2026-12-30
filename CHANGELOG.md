@@ -3,6 +3,14 @@
 Parameter IDs never change, so projects and your own presets of all versions can be opened. Where they sound different, it says so
 below. 13.1.0 is the first version that was published.
 
+## 13.2.0 (in progress)
+
+- **Three cabinets after real speakers**: *1x12 Closed Back*, *2x12 Oval Back* and *2x12 Open Back* had only been fitted to data sheets. Compared with impulse responses of the same speakers close up, they had 3 to 6 dB too much
+  around 2.5 to 3 kHz, and the first two about 3 dB too little at 5 kHz. Now they are 1.1 to 1.8 dB away instead of 1.6 to 2.7 dB ([comparison](docs/speaker.md#the-same-speakers-in-other-cabinets)).
+  Projects and presets with these cabinets sound fuller and less nasal, and as loud as before
+- **DISTANCE** close to its end (microphones 40 to 60 cm away) is more exact at 3 to 5 kHz, with all cabinets
+- Only in the test build: the switch *CABINET 13.1 / NEW* on the page **CABINET** to compare them
+
 ## 13.1.0
 
 **The first public release.** The sound is the same as in 13.0.0, and so are all parameters.

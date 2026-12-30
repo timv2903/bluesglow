@@ -17,8 +17,8 @@
 // all engines. Cabinet.hpp plays them and blends between neighbours when a microphone moves.
 //
 // No recordings of cabinets are contained. The cones were fitted to published response curves of 10"
-// and 12" guitar speakers (15": to the data sheet), and four of them to the balance of close microphones in front of real
-// cabinets as well, see docs/speaker.md.
+// and 12" guitar speakers (15": to the data sheet), and all of them to the balance of close microphones in front of real
+// speakers as well, see docs/speaker.md.
 #pragma once
 
 #include "Filters.hpp"
@@ -100,30 +100,50 @@ public:
     using cd = std::complex<double>;
     static constexpr int B = 64, N = 2 * B, K = B + 1, kStride = 68;   // block of the convolution, bins (padded)
     static constexpr int kPositions = 17, kDistances = 9, kCabs = 7;
+    // one more distance behind the last one: without it the blend up to 60 cm would have nothing on its far side
+    static constexpr int kRows = kDistances + 1;
+    // Test build of 13.2: behind the cabinets those three that 13.2 changes, as in 13.1
+    static constexpr int kSets = kCabs + 3;
+    static int set(int which, bool as131) noexcept
+    {
+        return !as131 ? which : (which == 1 ? kCabs : (which == 3 ? kCabs + 1 : (which == 4 ? kCabs + 2 : which)));
+    }
     // which: 1x12 open, 2x12 open, 4x10, 1x12 closed, 2x12 oval, 4x12 closed, 1x15 open
     static const CabinetDesign& design(int which) noexcept
     {
-        static const CabinetDesign d[kCabs] = {
+        static const CabinetDesign d[kSets] = {
             { { .019, .124, .139, 0.0660, 0.488, 0.484e-3, 0.200e-3, 4.29e9, 400, 0.140, 0.0738e9, 0.354e-3, 0.080, 1.13e-3, 0.0224, 0.0045, 4.00e9, .450e-3, 0.167, 0.0080 },
               0, {}, {}, .47, .42, .46, 1.0, .115, 0.65, 0.0, 0.0, 0.0, 0.154e-3, 9.0, 2.0 },
-            { { .022, .124, .139, 0.0600, 0.234, 0.397e-3, 0.6e-3, 5.99e9, 723, 0.050, 0.702e9, 0.216e-3, 0.081, 0.26e-3, 0.0399, 0.0116, 2.85e9, .3e-3, 0.05, 0.0060 },
-              1, { .33 }, { 0.0 }, .66, .48, .50, 1.0, .115, 0.61, 0.0 },
+            { { .022, .124, .139, 0.0564, 0.037, 0.372e-3, 0.649e-3, 3.82e9, 513, 0.040, 0.952e9, 0.181e-3, 0.080, 0.177e-3, 0.0324, 0.0054, 1.41e9, .317e-3, 0.058, 0.0030 },
+              1, { .33 }, { 0.0 }, .66, .48, .50, 1.0, .115, 0.61, 0.0, 0.0, 0.0, 0.553e-3, 67.7, 0.0 },
             { { .0127, .102, .116, 0.0465, 0.080, 0.6e-3, 0.2e-3, 3.32e9, 410, 0.040, 1.50e9, 0.158e-3, 0.135, 1.15e-3, 0.0328, 0.0115, 0.398e9, .375e-3, 0.227, 0.0016 },
               3, { .27, 0.0, .27 }, { 0.0, .27, .27 }, .60, .58, .46, 1.0, .095, 0.55, 0.5, -.135, .135, 0.112e-3, 50.0, 2.0 },
-            { { .022, .124, .139, 0.0620, 0.500, 0.315e-3, 0.6e-3, 4.56e9, 750, 0.050, 0.0894e9, 0.12e-3, 0.316, 0.84e-3, 0.0396, 0.0160, 0.869e9, .3e-3, 0.05, 0.0060 },
-              0, {}, {}, .48, .46, 0.0, 0.0, .115, 0.98, -0.2 },
-            { { .022, .124, .139, 0.0620, 0.121, 0.449e-3, 0.6e-3, 5.65e9, 750, 0.050, 0.436e9, 0.266e-3, 0.080, 0.32e-3, 0.0419, 0.0114, 3.33e9, .3e-3, 0.05, 0.0060 },
-              1, { .33 }, { 0.0 }, .70, .50, .56, 0.5, .115, 0.67, 0.2 },
+            { { .022, .124, .139, 0.0660, 0.069, 0.356e-3, 0.533e-3, 3.03e9, 550, 0.042, 0.451e9, 0.250e-3, 0.102, 0.438e-3, 0.0308, 0.0080, 0.300e9, .360e-3, 0.040, 0.0032 },
+              0, {}, {}, .48, .46, 0.0, 0.0, .115, 0.98, -0.2, 0.0, 0.0, 0.740e-3, 11.3, 2.0 },
+            { { .022, .124, .139, 0.0615, 0.084, 0.308e-3, 0.554e-3, 3.61e9, 508, 0.040, 0.809e9, 0.425e-3, 0.080, 0.066e-3, 0.0301, 0.0119, 1.09e9, .328e-3, 0.040, 0.0034 },
+              1, { .33 }, { 0.0 }, .70, .50, .56, 0.5, .115, 0.67, 0.2, 0.0, 0.0, 0.773e-3, 15.2, 2.0 },
             { { .022, .124, .139, 0.0660, 0.073, 0.223e-3, 0.65e-3, 3.59e9, 594, 0.098, 1.268e9, 0.124e-3, 0.143, 0.24e-3, 0.0303, 0.0125, 0.481e9, .322e-3, 0.04, 0.0030 },
               3, { .36, 0.0, .36 }, { 0.0, .354, .354 }, .755, .743, 0.0, 0.0, .115, 0.90, 0.0, -.18, .177, 0.441e-3, 13.1, 2.0 },
             // its dome is aluminium: wall and stiffness here are those of a dome with the density of paper that weighs as much
             { { .051, .160, .1775, 0.0760, 0.500, 0.457e-3, 0.634e-3, 5.27e9, 447, 0.140, 0.794e9, 0.188e-3, 0.597, 1.17e-3, 0.0534, 0.0130, 13.0e9, .577e-3, 0.010, 0.0147 },
               0, {}, {}, .61, .47, .50, 1.0, .145, 0.22, 1.8, 0.0, 0.0, 0.400e-3, 38.0, 0.0 },
+            // as in 13.1, to compare: 2x12 open, 1x12 closed, 2x12 oval
+            { { .022, .124, .139, 0.0600, 0.234, 0.397e-3, 0.6e-3, 5.99e9, 723, 0.050, 0.702e9, 0.216e-3, 0.081, 0.26e-3, 0.0399, 0.0116, 2.85e9, .3e-3, 0.05, 0.0060 },
+              1, { .33 }, { 0.0 }, .66, .48, .50, 1.0, .115, 0.61, 0.0 },
+            { { .022, .124, .139, 0.0620, 0.500, 0.315e-3, 0.6e-3, 4.56e9, 750, 0.050, 0.0894e9, 0.12e-3, 0.316, 0.84e-3, 0.0396, 0.0160, 0.869e9, .3e-3, 0.05, 0.0060 },
+              0, {}, {}, .48, .46, 0.0, 0.0, .115, 0.98, -0.2 },
+            { { .022, .124, .139, 0.0620, 0.121, 0.449e-3, 0.6e-3, 5.65e9, 750, 0.050, 0.436e9, 0.266e-3, 0.080, 0.32e-3, 0.0419, 0.0114, 3.33e9, .3e-3, 0.05, 0.0060 },
+              1, { .33 }, { 0.0 }, .70, .50, .56, 0.5, .115, 0.67, 0.2 },
         };
         return d[which];
     }
     // type of the circuit's load (CircuitAmp.hpp) and of the parameter Cabinet
-    static int circuitCab(int which) noexcept { return which < 4 ? which + 1 : which + 2; }
+    static int circuitCab(int which) noexcept
+    {
+        static const int of131[] = { 1, 3, 4 };
+        if (which >= kCabs) which = of131[which - kCabs];
+        return which < 4 ? which + 1 : which + 2;
+    }
 
     static double positionMeters(int which, double position) noexcept { return design(which).reach * position; }
     static double distanceMeters(double distance) noexcept { return 0.02 * std::pow(30.0, distance); }   // 2 .. 60 cm
@@ -146,7 +166,7 @@ public:
     int stride() const noexcept { return B + 2 * parts_ * kStride; }
     const float* data(int which, int type, int position, int distance) const noexcept
     {
-        return data_[which].data() + static_cast<size_t>(stride()) * static_cast<size_t>((type * kPositions + position) * kDistances + distance);
+        return data_[which].data() + static_cast<size_t>(stride()) * static_cast<size_t>((type * kPositions + position) * kRows + distance);
     }
 
     // -----------------------------------------------------------------------
@@ -213,8 +233,9 @@ public:
                 if (d_.open > 0.0) addSide(across, e + d_.around, z, -0.5 * d_.open / kEdge, 1200.0, nearest, dk, p, u);
             }
 
-            // By comparison: close to the cone, recordings of three real cabinets (1x12, 4x10, 4x12) have 2 dB more
-            // between 300 and 800 Hz than the calculation, with every microphone. From afar they do not
+            // By comparison: close to the cone, recordings of five real cabinets (1x12, 4x10, three 4x12) have 2 dB more
+            // between 300 and 800 Hz than the calculation, with every microphone. A sixth one (2x12) and data sheets,
+            // measured from afar, do not
             if (d_.mids == 0.0) return;
             const double a = std::pow(10.0, d_.mids / 40.0);
             for (int k = 1; k < bins_; ++k) {
@@ -434,19 +455,19 @@ private:
         FixedFft<N>::get();
         // each cabinet on its own thread: about 0.4 s together
         std::vector<std::thread> threads;
-        threads.reserve(kCabs);
+        threads.reserve(kSets);
         int started = 1;
         try {
-            for (; started < kCabs; ++started) threads.emplace_back([this, c = started] { calculate(c); });
+            for (; started < kSets; ++started) threads.emplace_back([this, c = started] { calculate(c); });
         } catch (const std::exception&) {}   // no more threads: then one after the other
-        for (int c = started; c < kCabs; ++c) calculate(c);
+        for (int c = started; c < kSets; ++c) calculate(c);
         calculate(0);
         for (std::thread& t : threads) t.join();
     }
 
     void calculate(int c)
     {
-        data_[c].assign(static_cast<size_t>(stride()) * kNumMicTypes * kPositions * kDistances, 0.0f);
+        data_[c].assign(static_cast<size_t>(stride()) * kNumMicTypes * kPositions * kRows, 0.0f);
         const Source source(c, df_, bins_);
         const int len = length(), tail = len / 4;
         std::vector<cd> p, u, h(static_cast<size_t>(n_));
@@ -468,7 +489,7 @@ private:
             waiting = 0;
         };
         for (int i = 0; i < kPositions; ++i)
-            for (int j = 0; j < kDistances; ++j) {
+            for (int j = 0; j < kRows; ++j) {
                 const double position = i / (kPositions - 1.0);
                 source.field(positionMeters(c, position), distanceMeters(j / (kDistances - 1.0)), p, u);
                 for (int t = 0; t < kNumMicTypes; ++t) {
@@ -509,7 +530,7 @@ private:
     std::vector<double> weight_;
     std::vector<cd> shift_;
     InverseFft fft_;
-    std::vector<float> data_[kCabs];
+    std::vector<float> data_[kSets];
 };
 
 } // namespace bf

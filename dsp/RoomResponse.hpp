@@ -44,7 +44,7 @@ public:
     // 2 * kFar, from there on into blocks of kFar
     static constexpr int kNear = 64, kFar = 512, kNearParts = 2 * kFar / kNear - 2;
     static constexpr int kNearStride = kNear + 4, kFarStride = kFar + 4;   // bins, padded
-    static constexpr int kUser = CabinetResponses::kCabs, kCabs = kUser + 1;   // the last one: for a user IR
+    static constexpr int kUser = CabinetResponses::kSets, kCabs = kUser + 1;   // the last one: for a user IR
 
     static const RoomDesign& design(int size) noexcept
     {

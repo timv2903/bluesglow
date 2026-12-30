@@ -71,11 +71,12 @@ public:
 
     IrConvolver& ir() noexcept { return ir_; }
 
-    void setType(int type) noexcept
+    void setType(int type, bool as131 = false) noexcept
     {
-        if (type == type_)
+        if (type == type_ && as131 == as131_)
             return;
         type_ = type;
+        as131_ = as131;
         if (type != kOff) speaker_.setCabinet(responses(type));
         speaker_.reset();
     }
@@ -140,7 +141,11 @@ public:
 
 private:
     static constexpr int kTaps = 6;
-    static int responses(int type) noexcept { return type == kUser ? 0 : type - (type < kUser ? k1x12 : k1x12 + 1); }
+    int responses(int type) const noexcept
+    {
+        return CabinetResponses::set(type == kUser ? 0 : type - (type < kUser ? k1x12 : k1x12 + 1), as131_);
+    }
+    bool as131_ = false;   // test build of 13.2: the cabinet as in 13.1
 
     // the IR contains speaker, cabinet and microphone; the room reflects its sound
     inline void userIr(double x, double& outL, double& outR) noexcept

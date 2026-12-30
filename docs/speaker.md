@@ -13,7 +13,7 @@ microphone in front of it hears. No recordings of cabinets are contained.
 | The rest of the cabinet | The other speakers, the sound that bends around the edges of the baffle, and the back of the cone: out of phase and through the open back, half of it with an oval opening, not at all with a closed one |
 | Microphone | Pressure and velocity of the air. A ribbon microphone (figure of eight) hears the velocity, the others (cardioid) both. That is where the proximity effect comes from |
 
-None of this depends on the level, so the result is an impulse response for each place of a microphone: 17 positions × 9 distances × 3 microphones
+None of this depends on the level, so the result is an impulse response for each place of a microphone: 17 positions × 10 distances (the last one, 92 cm, only helps between 39 and 60 cm) × 3 microphones
 × 7 cabinets. They are calculated when the plugin is loaded (about 0.4 s, once per sample rate for all instances). Between these places the
 neighbours are blended (up to 5 kHz within 0.3 dB on average of the calculation for that very place), so a microphone can be moved while you play. There is no latency. What does depend on the level, travel and heating, is
 [SPEAKER DRIVE](manual.md#speaker-drive) and acts before.
@@ -31,15 +31,15 @@ is plausible for paper cones, so that two things come out right at the same time
 
 1. **The frequency response on the axis**, read from the data sheets of Celestion and Jensen for six speakers. That is a measurement from afar. For the [15-inch speaker](#the-15-inch-speaker) there is no curve, only figures.
 2. **The balance of close microphones.** Data sheets say nothing about it. *1x12 Open Back*, *4x10 Tweed* and *4x12 Closed* follow measurements of [real cabinets](#against-real-cabinets)
-   with the same speakers, *1x15 Open Back* those of a bare speaker. For the other three, the median of the eight close-miked cabinets that come with the free guitar amplifier Guitarix was used for comparison. None of this data is in
-   Bluesglow.
+   with the same speakers, *1x15 Open Back* those of a bare speaker. *2x12 Open Back*, *1x12 Closed Back* and *2x12 Oval Back* follow the same speakers
+   [in other cabinets](#the-same-speakers-in-other-cabinets). None of this data is in Bluesglow.
 
 | Cabinet | Fitted to the curve of | Deviation from the curve (rms, 90 Hz – 9.5 kHz) | Q of the resonance: speaker, cabinet |
 |---|---|---|---|
 | 1x12 Open Back | Jensen C12N | 2.7 dB | see below, 0.65 |
 | 2x12 Open Back | Celestion Gold | 1.4 dB | 0.54, 0.61 |
 | 4x10 Tweed | Jensen P10R | 2.3 dB | see below, 0.55 |
-| 1x12 Closed Back | Celestion G12M-65 Creamback | 1.6 dB | 0.61, 0.98 |
+| 1x12 Closed Back | Celestion G12M-65 Creamback | 1.3 dB | 0.61, 0.98 |
 | 2x12 Oval Back | Celestion G12-65 | 1.4 dB | 0.57, 0.67 |
 | 4x12 Closed | Celestion G12M Greenback | 1.4 dB | 0.59, 0.90 |
 | 1x15 Open Back | JBL E130, figures of the data sheet | 1.1 dB | 0.19, see below |
@@ -71,6 +71,26 @@ instead of 3.1 to 3.7 dB. Two microphones of the same kind, or two speakers of t
 
 The calculated microphones stay as they are: with the new cones no kind of microphone is more than 1 to 2 dB away from the others over a wide range. The size of the cabinet and how far it is open at the back
 changes the sound close to the speaker by less than half a dB, so these estimates stay too. Only the microphone in front of the *4x10* is now where the speaker really is, not in the middle of the baffle.
+
+### The same speakers in other cabinets
+
+New in 13.2. The other three 12" cabinets had only been fitted to data sheets, which say nothing about the sound close up. Now they follow impulse responses of the same speakers as well, though two of these speakers were in another cabinet than ours:
+
+| | Speaker of the comparison | Microphones | Difference up to 13.1 | in 13.2 |
+|---|---|---|---|---|
+| 1x12 Closed Back | Creamback G12M-65 in a closed 4x12 | SM57 at 4 places for the fit; MD421 and M201 at 3 places each to check it | 2.7 dB | **1.8 dB** |
+| 2x12 Oval Back | Heritage G12-65 in a closed 4x12 | SM57 at 4 places for the fit; MD421 at 3 places to check it | 2.0 dB | **1.3 dB** |
+| 2x12 Open Back | Alnico Gold in a 2x12, places not known | 5 for the fit, 2 more to check it | 1.6 dB | **1.1 dB** |
+
+(as above, rms in thirds of an octave.) In a 4x12, the three other speakers are heard as well: 1 to 2 dB more below 300 Hz and about 2 dB less around 600 Hz. With both the old and the new cones calculated in a closed 4x12,
+it is 2.9 and 1.7 dB for the Creamback, 2.0 and 1.1 dB for the G12-65. What was wrong up to 13.1:
+
+- **1x12 Closed Back**: 6 dB too much at 2.5 kHz, 3.5 dB too little at 5 kHz, and 1 to 2 dB too little between 300 and 600 Hz
+- **2x12 Oval Back**: 3 dB too much at 2.5 kHz, 3 dB too little at 5 kHz, and 1 to 2 dB too little between 300 and 600 Hz
+- **2x12 Open Back**: 3.5 dB too much at 3 kHz
+
+**What is left:** *1x12 Closed Back* has about 2 dB too much at 8 kHz and 1.5 dB too little at 5 kHz. How the Creamback and the G12-65 sound close up in exactly these cabinets is not known: the size and the back of the cabinet are
+calculated, not compared. How open the 2x12 of the Gold was is not stated either.
 
 ## The closed 4x12
 
@@ -116,7 +136,7 @@ suspension stiffens is taken over from a measured 12" speaker.
 - The hollow of the cone in front of the baffle is not a cavity in the calculation. A more exact calculation (boundary elements) changes the balance for the same
   cone by up to 5 dB between 1 and 2 kHz. Most of that would only move into the properties of the paper, which are fitted anyway
 - **Two corrections by comparison:** a wide bell of +2.5 dB at 1.7 kHz in all microphones, because the calculation has a deeper hollow there than recordings of real
-  cabinets. And one of +2 dB at 530 Hz, close to the speaker, in the three cabinets that were compared with real ones: all three have that much more between 300 and 800 Hz than the calculation, with every
+  cabinets. And one of +2 dB at 530 Hz, close to the speaker, in all cabinets but *2x12 Open Back* and *1x15 Open Back*: five of the six real cabinets have that much more between 300 and 800 Hz than the calculation, with every
   microphone. Why is not known; from afar it is not there
 - **The bass, set by ear:** how much of it a dynamic microphone picks up differs a lot between models, and the calculation cannot know it. With **BODY** at 10 it is
   that of the cabinets of 7.0, which were tuned by ear (about 1 dB rms apart from 80 to 450 Hz). At 0 the capsule is a lean one, with 6 dB less on the low E string and half of
@@ -132,7 +152,7 @@ suspension stiffens is taken over from a measured 12" speaker.
 - Jensen, data sheets with response curves: [C12N](https://cdn.shopify.com/s/files/1/0543/2003/8061/files/Specification_Sheet_-_C12N___Jensen_Loudspeakers.pdf),
   [P10R](https://cdn.shopify.com/s/files/1/0543/2003/8061/files/Specification_Sheet_-_P10R___Jensen_Loudspeakers.pdf)
 - JBL: *E130* data sheet; *Technical Notes* Vol. 1 No. 3, [Choosing JBL Low-Frequency Transducers](http://warehousesound.com/r/jblTECHNOTE1-3A.pdf); bulletin SB1201 on the D130
-- TONE3000, impulse responses by dahmanmusic (Deluxe Reverb of 1966, C12N), OutmodedElectronics (Super Reverb, P10R; 1960TV, G12M) and vulturized (JBL E130). Used to measure, not contained
+- TONE3000, impulse responses by dahmanmusic (Deluxe Reverb of 1966, C12N), OutmodedElectronics (Super Reverb, P10R; 1960TV, G12M; Creamback G12M-65 and Heritage G12-65 in a Spider Valve 4x12), akka5 (Alnico Gold) and vulturized (JBL E130). Used to measure, not contained
 - V. Dickason: *Test Bench: Celestion G12H "GreenBack" 12" Guitar Speaker Reissue*, audioXpress, with impedance and laser measurements
   ([article](https://audioxpress.com/article/Test-Bench-Celestion-G12H-GreenBack-12-Guitar-Speaker-Reissue))
 - R. Aiken: *Frequency Response of a Marshall 4x12 Cabinet*, only for comparison ([aikenamps.com](https://www.aikenamps.com/index.php/frequency-response-of-a-marshall-4x12-cabinet))

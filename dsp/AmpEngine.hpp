@@ -187,7 +187,7 @@ public:
                        static_cast<int>(target_[kMicType] + 0.5f), static_cast<int>(target_[kMic2Type] + 0.5f),
                        static_cast<int>(target_[kVerbType] + 0.5f),
                        target_[kAmpBOn] > 0.5f, static_cast<int>(target_[kAmpBModel] + 0.5f),
-                       static_cast<int>(target_[kRoomSize] + 0.5f));
+                       static_cast<int>(target_[kRoomSize] + 0.5f), cabinetsOf131(target_[kCabinets131]));
         while (circuit_.settling()) circuit_.settleStep(1 << 30);   // not on the audio thread: settle at once
         while (dual_ && circuitB_.settling()) circuitB_.settleStep(1 << 30);
         first_ = true;
@@ -530,7 +530,7 @@ private:
     }
 
     // ---- structural changes (quality, amp model, cabinet, mic, reverb type, IR) --
-    void applyStructure(int quality, int model, int cab, int mic, int mic2, int verbType, bool dual, int modelB, int roomSize) noexcept
+    void applyStructure(int quality, int model, int cab, int mic, int mic2, int verbType, bool dual, int modelB, int roomSize, bool cabs131) noexcept
     {
         if (quality != quality_)
             setQuality(quality);
@@ -543,11 +543,12 @@ private:
         model_ = model;
         if (cab != cab_type_) {
             cab_type_ = cab;
-            cab_.setType(cab);
-            cabB_.setType(cab);
             if (!rebuildCircuit) circuit_.setCabinet(cab);
             if (dual && !rebuildB) circuitB_.setCabinet(cab);
         }
+        cabs131_ = cabs131;
+        cab_.setType(cab, cabs131);
+        cabB_.setType(cab, cabs131);
         if (rebuildCircuit) {
             // a few ms of work: happens while the output is faded out
             // the settling runs in slices on the next blocks while the output is silent
@@ -709,12 +710,13 @@ private:
         const int wantRoomSize = static_cast<int>(p[kRoomSize] + 0.5f);
         const Chain wantChain = chainFor(p);
         if (!(wantChain == chain_) && (first_ || soundsTheSame(chain_, wantChain))) setChain(wantChain);
-        const bool changed = wantModel != model_ || wantCab != cab_type_ || wantMic != mic_ || wantMic2 != mic2_ || wantVerb != verbType_
+        const bool wantCabs131 = cabinetsOf131(p[kCabinets131]);
+        const bool changed = wantModel != model_ || wantCab != cab_type_ || wantCabs131 != cabs131_ || wantMic != mic_ || wantMic2 != mic2_ || wantVerb != verbType_
                           || wantQuality != quality_ || cab_.ir().pending() || cabB_.ir().pending()
                           || wantDual != dual_ || (wantDual && wantModelB != modelB_) || wantRoomSize != roomSize_
                           || !(wantChain == chain_);
         if (first_) {
-            applyStructure(wantQuality, wantModel, wantCab, wantMic, wantMic2, wantVerb, wantDual, wantModelB, wantRoomSize);
+            applyStructure(wantQuality, wantModel, wantCab, wantMic, wantMic2, wantVerb, wantDual, wantModelB, wantRoomSize, wantCabs131);
             // parameters set after prepare(): settle the circuit at the operating point they give
             if (!sameControls(circuitCc_, circuitControls(target_))) {
                 circuitCc_ = circuitControls(target_);
@@ -728,7 +730,7 @@ private:
             else { fade_.snap(1.0); fadeTarget_ = 1.0; }
         } else if (changed) {
             if (fade_.value <= 0.0 && fade_.remaining == 0) {
-                applyStructure(wantQuality, wantModel, wantCab, wantMic, wantMic2, wantVerb, wantDual, wantModelB, wantRoomSize);
+                applyStructure(wantQuality, wantModel, wantCab, wantMic, wantMic2, wantVerb, wantDual, wantModelB, wantRoomSize, wantCabs131);
                 setChain(wantChain);
                 if (!circuitBusy()) { fade_.setTarget(1.0, fadeLen_); fadeTarget_ = 1.0; }
             } else if (fadeTarget_ != 0.0) {
@@ -1302,6 +1304,7 @@ private:
     RoomMics room_;                // one for both amps
     Ramp roomLevel_, roomDirect_;
     int roomSize_ = kRoomMedium;
+    bool cabs131_ = false;
     bool roomRunning_ = false;
     Ramp dualAL_, dualAR_, dualBL_, dualBR_;
     // transpose, doubler

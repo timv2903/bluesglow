@@ -128,12 +128,12 @@ private:
     }
     // Weights of the n grid points around x (0 .. 1): a curve of third order through the four nearest
     // ones. A straight line between two would lose up to 4 dB of the treble halfway, because the phase
-    // differs from one to the next
+    // differs from one to the next. x = 1 is the point n - 1, 'behind' more follow after it
     struct Weights { int at[4]; float of[4]; int count; };
-    static Weights weights(double x, int n) noexcept
+    static Weights weights(double x, int n, int behind = 0) noexcept
     {
         const double t = x * (n - 1);
-        const int first = std::min(std::max(static_cast<int>(t) - 1, 0), n - 4);
+        const int first = std::min(std::max(static_cast<int>(t) - 1, 0), n + behind - 4);
         Weights w {};
         for (int a = first; a < first + 4; ++a) {
             double v = 1.0;
@@ -148,7 +148,7 @@ private:
     {
         constexpr int kP = CabinetResponses::kPositions, kD = CabinetResponses::kDistances;
         const Weights p = weights(m.at.position, kP);
-        const Weights d = weights(m.at.distance, kD);
+        const Weights d = weights(m.at.distance, kD, CabinetResponses::kRows - kD);
         std::fill(response.begin(), response.end(), 0.0f);
         float* o = response.data();
         for (int j = 0; j < d.count; ++j)

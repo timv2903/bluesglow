@@ -1596,14 +1596,18 @@ int main(int argc, char** argv)
             std::printf("   proximity effect: %.1f dB more bass at 2 cm than at 60 cm at least, with the ribbon %.1f dB more of it than with the dynamic %s\n", prox, eight, check(prox > 2.0 && eight > 1.0));
         }
 
-        // dynamic microphones in front of three real cabinets (docs/speaker.md): 2 - 3.2, 4 - 5 and 6.3 - 8 kHz against 400 - 1000 Hz,
-        // mean of two models of microphones or of four speakers, at three or four places
+        // dynamic microphones in front of real speakers (docs/speaker.md): 2 - 3.2, 4 - 5 and 6.3 - 8 kHz against 400 - 1000 Hz, mean of
+        // two models of microphones or of four speakers, at three or four places. The Creamback and the G12-65 were in another
+        // cabinet, a 4x12, whose other speakers change the sound up to 900 Hz: against 1 - 1.6 kHz. The places of the Gold are not known
         {
-            struct Real { const char* name; int cab; double z; int places; double x[4], tone[4][3]; };
+            struct Real { const char* name; int cab; double z; int places; double x[4], tone[4][3], lo = 400, hi = 1000; };
             static const Real real[] = {
                 { "1x12 Open Back", 0, 0.045, 4, { 0.020, 0.045, 0.075, 0.100 }, { { -0.9, -4.0, -8.8 }, { -1.2, -5.5, -13.6 }, { -2.4, -6.1, -17.3 }, { -4.4, -11.4, -15.4 } } },
                 { "4x10 Tweed", 2, 0.035, 3, { 0.051, 0.064, 0.076 }, { { 0.8, -2.1, -14.4 }, { 0.0, -3.3, -17.1 }, { -1.1, -4.8, -18.1 } } },
                 { "4x12 Closed", 5, 0.035, 4, { 0.025, 0.038, 0.051, 0.064 }, { { 1.5, 1.9, -11.6 }, { 0.7, 0.4, -14.5 }, { -0.3, -1.1, -17.2 }, { -1.4, -2.7, -20.0 } } },
+                { "2x12 Open Back", 1, 0.050, 1, { 0.045 }, { { 1.5, -0.5, -15.7 } }, 950, 1700 },
+                { "1x12 Closed", 3, 0.030, 4, { 0.0127, 0.0254, 0.0381, 0.0508 }, { { 1.5, 3.5, -11.8 }, { 1.1, 3.1, -12.7 }, { 0.5, 2.7, -13.6 }, { -0.1, 2.4, -15.2 } }, 950, 1700 },
+                { "2x12 Oval Back", 4, 0.030, 4, { 0.0127, 0.0254, 0.0381, 0.0508 }, { { 3.7, 1.8, -12.4 }, { 3.3, 1.1, -13.2 }, { 2.6, 0.6, -13.8 }, { 1.9, 0.3, -14.5 } }, 950, 1700 },
             };
             for (const Real& c : real) {
                 double off = 0, most = 0, mean[3] = {};
@@ -1615,7 +1619,7 @@ int main(int argc, char** argv)
                         static const double range[3][2] = { { 1900, 3300 }, { 3900, 5200 }, { 6200, 8200 } };
                         double sum = 0, ref = 0; int n = 0, m = 0;
                         for (size_t q = 0; q < bands.size(); ++q) {
-                            if (bands[q] > 400 && bands[q] < 1000) { ref += t[q]; ++m; }
+                            if (bands[q] > c.lo && bands[q] < c.hi) { ref += t[q]; ++m; }
                             if (bands[q] > range[b][0] && bands[q] < range[b][1]) { sum += t[q]; ++n; }
                         }
                         const double d = sum / n - ref / m - c.tone[i][b];
@@ -1624,7 +1628,8 @@ int main(int argc, char** argv)
                     }
                 }
                 for (double d : mean) most = std::max(most, std::fabs(d));
-                // the cabinets up to 9.1 were 5.6, 5.3 and 2.7 dB away
+                // 1x12 open, 4x10 and 4x12 up to 9.1 were 5.6, 5.3 and 2.7 dB away, the other three up to 13.1 1.4, 3.5 and 1.8 dB.
+                // With a third microphone (M201) in the mean of 1x12 closed, 6.3 - 8 kHz would be 2.7 dB off: docs/speaker.md
                 std::printf("   %-14s against the real one: %.1f dB rms, mean of the places %.1f dB at most %s\n",
                             c.name, std::sqrt(off), most, check(std::sqrt(off) < 2.0 && most < 2.2));
             }

@@ -32,7 +32,7 @@ Spreads the checks over all processor cores (one after the other: `./build/blues
 preset levels (also with the real voltage of a guitar), settings from before 9.0 and from 9.0 to 12.x, whose knobs have other scales, the pots against their data sheets and the knobs of the amps against the drawings, stability at all sample rates and extreme settings, accuracy of the tuner, IR loader and convolution, user presets, favourites and settings (also damaged files and two windows at once),
 click-free switching (every control jumps from end to end while a note sounds), the delay at every tempo, invalid input values, the same output for every buffer size and after any other preset, falling asleep and waking up, *Dual Amp* with and
 without the second thread (bit-identical), two microphones without cancellation, loudspeakers and microphones between the grid points against the calculation
-for that very place, against three real cabinets, at all sample rates and while they move, the room (how long it rings, how the cabinets radiate to the sides, loudness at every setting of ROOM), the spring tanks against the response calculated from
+for that very place, against real speakers in six cabinets, at all sample rates and while they move, the room (how long it rings, how the cabinets radiate to the sides, loudness at every setting of ROOM), the spring tanks against the response calculated from
 the physics of the springs and against measured tanks (delay, chirp, decay, tone), the solver finding a solution with every knob and pedal at its end, limits for the load peaks (in solver steps, so the same
 on every computer) and a CPU measurement.
 

@@ -157,7 +157,7 @@ static const Preset kPresets[] = {
         { kAmpModel, 0 }, { kGain, 4.0f }, { kBright, 1 }, { kTreble, 6.0f }, { kMiddle, 2.8f }, { kBass, 4.8f },
         { kWahOn, 1 }, { kWahMode, 1 }, { kWahSens, 6.0f }, { kWahReso, 6.0f }, { kCompOn, 1 },
         { kCompSustain, 6.0f }, { kCompBlend, 7.0f }, { kSpring, 0.5f }, { kMaster, 7.0f }, { kCabinet, 2 },
-        { kMicType, 2 }, { kOutput, 1.4f } }) },
+        { kMicType, 2 }, { kOutput, 1.0f } }) },
 
     { "Vibe Rhythm", "Effects", makePreset({
         { kAmpModel, 0 }, { kGain, 5.9f }, { kBright, 1 }, { kTreble, 5.6f }, { kMiddle, 3.2f }, { kBass, 5.2f },
@@ -373,7 +373,7 @@ static const Preset kPresets[] = {
         { kBright, 0 }, { kFuzzOn, 1 }, { kFuzzFuzz, 8.0f }, { kFuzzVolume, 5.5f }, { kFuzzBias, 5.0f },
         { kVibeOn, 1 }, { kVibeSpeed, 4.0f }, { kVibeIntensity, 7.0f }, { kVibeMode, 0 }, { kSpring, 2.5f },
         { kMaster, 8.5f }, { kPresence, 5.5f }, { kCabinet, 4 }, { kMicType, 0 }, { kMicPosition, 3.5f },
-        { kRoom, 3.5f }, { kRoomSize, 2 }, { kOutput, -10.0f } }) },
+        { kRoom, 3.5f }, { kRoomSize, 2 }, { kOutput, -10.3f } }) },
 
     { "Psychedelic - Soft Ballad", "Classic Styles/Psychedelic", makePreset({
         { kAmpModel, 3 }, { kSpringTank, 2 }, { kGain, 8.4f }, { kTreble, 3.1f }, { kMiddle, 4.2f }, { kBass, 5.2f },
